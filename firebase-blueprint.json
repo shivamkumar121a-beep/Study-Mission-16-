@@ -1,0 +1,242 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Student profile and preferences for Study Mission 16+",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "examGoal": { "type": "string" },
+        "dailyTargetHours": { "type": "integer" },
+        "language": { "type": "string" },
+        "darkThemeMode": { "type": "string" },
+        "notificationsEnabled": { "type": "boolean" },
+        "focusDndEnabled": { "type": "boolean" },
+        "streakDays": { "type": "integer" },
+        "lastStudyDate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "email", "examGoal", "dailyTargetHours", "language", "darkThemeMode", "notificationsEnabled", "focusDndEnabled", "streakDays", "lastStudyDate", "createdAt", "updatedAt"]
+    },
+    "StudyNote": {
+      "title": "StudyNote",
+      "description": "Personal study note or daily diary entry",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "folder": { "type": "string" },
+        "topic": { "type": "string" },
+        "importantPoints": { "type": "array", "items": { "type": "string" } },
+        "imageUris": { "type": "array", "items": { "type": "string" } },
+        "bookmarked": { "type": "boolean" },
+        "diaryEntry": { "type": "boolean" },
+        "dateKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "content", "folder", "topic", "importantPoints", "imageUris", "bookmarked", "diaryEntry", "dateKey", "createdAt", "updatedAt"]
+    },
+    "StudySession": {
+      "title": "StudySession",
+      "description": "16-hour tracker focused study vs break session",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "subject": { "type": "string" },
+        "focusSeconds": { "type": "integer" },
+        "breakSeconds": { "type": "integer" },
+        "dateKey": { "type": "string" },
+        "focusModeUsed": { "type": "boolean" },
+        "summary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "subject", "focusSeconds", "breakSeconds", "dateKey", "focusModeUsed", "summary", "createdAt", "updatedAt"]
+    },
+    "TestAttempt": {
+      "title": "TestAttempt",
+      "description": "Completed mock test or PYQ attempt",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "testId": { "type": "string" },
+        "testTitle": { "type": "string" },
+        "category": { "type": "string" },
+        "subject": { "type": "string" },
+        "totalQuestions": { "type": "integer" },
+        "correctCount": { "type": "integer" },
+        "incorrectCount": { "type": "integer" },
+        "unansweredCount": { "type": "integer" },
+        "negativeMarking": { "type": "number" },
+        "score": { "type": "number" },
+        "accuracyPercent": { "type": "integer" },
+        "durationSeconds": { "type": "integer" },
+        "weakTopics": { "type": "array", "items": { "type": "string" } },
+        "dateKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "testId", "testTitle", "category", "subject", "totalQuestions", "correctCount", "incorrectCount", "unansweredCount", "negativeMarking", "score", "accuracyPercent", "durationSeconds", "weakTopics", "dateKey", "createdAt"]
+    },
+    "CalendarTask": {
+      "title": "CalendarTask",
+      "description": "Smart study calendar target, exam date, class or revision reminder",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "subject": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "timeLabel": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "reminderEnabled": { "type": "boolean" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "category", "subject", "dateKey", "timeLabel", "completed", "reminderEnabled", "notes", "createdAt", "updatedAt"]
+    },
+    "SavedLearningItem": {
+      "title": "SavedLearningItem",
+      "description": "Bookmarked lecture, current affair, or PDF reading progress",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "itemType": { "type": "string" },
+        "refId": { "type": "string" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "category": { "type": "string" },
+        "externalUrl": { "type": "string" },
+        "favorite": { "type": "boolean" },
+        "progressPercent": { "type": "integer" },
+        "videoNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "itemType", "refId", "title", "subtitle", "category", "externalUrl", "favorite", "progressPercent", "videoNote", "createdAt", "updatedAt"]
+    },
+    "RevisionCard": {
+      "title": "RevisionCard",
+      "description": "Spaced repetition smart revision item",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "subject": { "type": "string" },
+        "sourceType": { "type": "string" },
+        "intervalDays": { "type": "integer" },
+        "repetitions": { "type": "integer" },
+        "nextReviewDateKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "content", "subject", "sourceType", "intervalDays", "repetitions", "nextReviewDateKey", "createdAt", "updatedAt"]
+    },
+    "QuestionBookmark": {
+      "title": "QuestionBookmark",
+      "description": "Bookmarked or incorrect MCQ for Wrong-Answer Notebook reattempt",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "questionId": { "type": "string" },
+        "question": { "type": "string" },
+        "options": { "type": "array", "items": { "type": "string" } },
+        "correctIndex": { "type": "integer" },
+        "explanation": { "type": "string" },
+        "topic": { "type": "string" },
+        "examTag": { "type": "string" },
+        "wrongAnswer": { "type": "boolean" },
+        "bookmarked": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "questionId", "question", "options", "correctIndex", "explanation", "topic", "examTag", "wrongAnswer", "bookmarked", "createdAt", "updatedAt"]
+    },
+    "PdfLibraryDoc": {
+      "title": "PdfLibraryDoc",
+      "description": "User-imported PDF document with page bookmarks and highlights",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "uriString": { "type": "string" },
+        "category": { "type": "string" },
+        "totalPages": { "type": "integer" },
+        "lastPage": { "type": "integer" },
+        "bookmarkedPages": { "type": "array", "items": { "type": "string" } },
+        "annotations": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "uriString", "category", "totalPages", "lastPage", "bookmarkedPages", "annotations", "createdAt", "updatedAt"]
+    },
+    "CommunityPost": {
+      "title": "CommunityPost",
+      "description": "Student discussion post in Study Community",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "groupTag": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "likesCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "groupTag", "title", "body", "likesCount", "createdAt"]
+    },
+    "ContentReport": {
+      "title": "ContentReport",
+      "description": "Broken link report or community moderation report",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "targetType": { "type": "string" },
+        "targetRef": { "type": "string" },
+        "reason": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetType", "targetRef", "reason", "status", "createdAt"]
+    },
+    "CuratedResource": {
+      "title": "CuratedResource",
+      "description": "Admin-managed verified educational teacher, PDF, or announcement",
+      "type": "object",
+      "properties": {
+        "createdBy": { "type": "string" },
+        "resourceType": { "type": "string" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "category": { "type": "string" },
+        "url": { "type": "string" },
+        "pricingType": { "type": "string" },
+        "verified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["createdBy", "resourceType", "title", "subtitle", "category", "url", "pricingType", "verified", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": "UserProfile", "description": "Private student profile" },
+    "/users/{userId}/notes/{noteId}": { "schema": "StudyNote", "description": "Personal study notes" },
+    "/users/{userId}/study_sessions/{sessionId}": { "schema": "StudySession", "description": "16-hour tracker sessions" },
+    "/users/{userId}/test_attempts/{attemptId}": { "schema": "TestAttempt", "description": "Test attempt history" },
+    "/users/{userId}/calendar_tasks/{taskId}": { "schema": "CalendarTask", "description": "Calendar tasks and reminders" },
+    "/users/{userId}/saved_items/{itemId}": { "schema": "SavedLearningItem", "description": "Saved lectures and current affairs" },
+    "/users/{userId}/revision_cards/{cardId}": { "schema": "RevisionCard", "description": "Spaced-repetition revision queue" },
+    "/users/{userId}/question_bookmarks/{bookmarkId}": { "schema": "QuestionBookmark", "description": "Bookmarked & wrong-answer MCQs" },
+    "/users/{userId}/pdf_library/{pdfId}": { "schema": "PdfLibraryDoc", "description": "User PDF library with annotations" },
+    "/community_posts/{postId}": { "schema": "CommunityPost", "description": "Authenticated student study community posts" },
+    "/content_reports/{reportId}": { "schema": "ContentReport", "description": "Broken link and moderation reports" },
+    "/curated_resources/{resourceId}": { "schema": "CuratedResource", "description": "Admin-managed verified study resources" }
+  }
+}

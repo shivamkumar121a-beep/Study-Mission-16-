@@ -1,0 +1,6 @@
+{
+  "name": "Study Mission 16+",
+  "description": "Hindi-medium smart education companion for MA Geography, UGC NET/JRF, UPSC, UPPCS, and RRB preparation with curated classes, current affairs, tests, notepad, 16-hour tracker, and AI assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
