@@ -26,11 +26,11 @@ android {
   // and updating Android apps in AI Studio.
   signingConfigs {
     create("release") {
-        storeFile = file("release.jks")
-        storePassword = "123456"
-        keyAlias = "study-mission"
-        keyPassword = "123456"
-    }
+ storeFile = file("release.jks")
+ storePassword = "123456"
+ keyAlias = "study-mission"
+ keyPassword = "123456"
+ }
     create("debugConfig") {
       storeFile = file("${rootDir}/debug.keystore")
       storePassword = "android"
