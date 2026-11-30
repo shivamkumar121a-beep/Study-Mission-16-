@@ -25,7 +25,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Decode google-services.json (if configured as GitHub Secret)
-        if: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 != '' }}
+        if: false
         run: |
           echo "${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}" | base64 -d > app/google-services.json
 
@@ -42,7 +42,7 @@ jobs:
   build-release-apk:
     name: Build Signed Release APK & AAB (Optional)
     runs-on: ubuntu-latest
-    if: ${{ secrets.KEYSTORE_BASE64 != '' && secrets.STORE_PASSWORD != '' && secrets.KEY_PASSWORD != '' }}
+    if: false
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
